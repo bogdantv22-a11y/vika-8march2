@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Виктория ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#c084fc,#7dd3fc);
+text-align:center;
+color:#333;
+}
+
+.box{
+background:white;
+width:650px;
+max-width:90%;
+margin:80px auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+animation:fade 1s;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:12px;
+background:#9333ea;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#7e22ce;
+}
+
+img{
+width:200px;
+margin:10px;
+border-radius:15px;
+}
+
+input{
+padding:10px;
+font-size:16px;
+border-radius:10px;
+border:1px solid gray;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.heart{
+position:fixed;
+top:-20px;
+color:red;
+font-size:20px;
+animation:fall 6s linear;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="game">
+
+<h1>💐 С 8 Марта, Виктория 💐</h1>
+
+<p>
+Я приготовил для тебя небольшой квест ❤️  
+Пройди его до конца.
+</p>
+
+<button onclick="l1()">Начать</button>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c6a0b8c90.mp3">
+</audio>
+
+<script>
+
+function wrong(){
+alert("Попробуй ещё 😜")
+}
+
+function l1(){
+game.innerHTML=`
+<h2>Уровень 1</h2>
+<p>Где мы познакомились?</p>
+
+<button onclick="wrong()">Instagram</button>
+<button onclick="l2()">Дайвинчик в Telegram</button>
+<button onclick="wrong()">На улице</button>
+`
+}
+
+function l2(){
+game.innerHTML=`
+<h2>Уровень 2</h2>
+<p>Когда начались наши отношения?</p>
+
+<button onclick="wrong()">01.01.2025</button>
+<button onclick="l3()">17.08.2025</button>
+<button onclick="wrong()">10.09.2025</button>
+`
+}
+
+function l3(){
+game.innerHTML=`
+<h2>Уровень 3</h2>
+<p>Какой любимый цвет Виктории?</p>
+
+<button onclick="wrong()">Красный</button>
+<button onclick="l4()">Фиолетовый и голубой</button>
+<button onclick="wrong()">Черный</button>
+`
+}
+
+function l4(){
+game.innerHTML=`
+<h2>Уровень 4</h2>
+<p>Любимая еда?</p>
+
+<button onclick="wrong()">Пицца</button>
+<button onclick="wrong()">Суши</button>
+<button onclick="l5()">Гречка с подливой</button>
+`
+}
+
+function l5(){
+game.innerHTML=`
+<h2>Уровень 5</h2>
+<p>Любимая песня?</p>
+
+<button onclick="wrong()">Rammstein</button>
+<button onclick="l6()">Инстаграм — Ночные Снайперы</button>
+<button onclick="wrong()">Miyagi</button>
+`
+}
+
+function l6(){
+game.innerHTML=`
+<h2>Уровень 6</h2>
+<p>Как я тебя называю?</p>
+
+<button onclick="l7()">Солнце, любимая, малыш, басина</button>
+<button onclick="wrong()">Котик</button>
+<button onclick="wrong()">Просто Вика</button>
+`
+}
+
+function l7(){
+game.innerHTML=`
+<h2>Уровень 7</h2>
+<p>Найди правильную кнопку 😏</p>
+
+<button onclick="wrong()">Не эта</button>
+<button onclick="wrong()">И не эта</button>
+<button onclick="l8()">Вот эта</button>
+<button onclick="wrong()">Точно не эта</button>
+`
+}
+
+function l8(){
+game.innerHTML=`
+<h2>Уровень 8</h2>
+<p>Напиши слово "любовь"</p>
+
+<input id="word">
+
+<br><br>
+
+<button onclick="check()">Проверить</button>
+`
+}
+
+function check(){
+
+let w=document.getElementById("word").value
+
+if(w.toLowerCase()=="любовь"){
+l9()
+}else{
+alert("Неправильно 😜")
+}
+
+}
+
+function l9(){
+game.innerHTML=`
+
+<h2>Наши моменты ❤️</h2>
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+
+<br><br>
+
+<button onclick="l10()">Дальше</button>
+`
+}
+
+function l10(){
+
+let start=new Date("2025-08-17")
+let now=new Date()
+
+let days=Math.floor((now-start)/(1000*60*60*24))
+
+game.innerHTML=`
+
+<h2>Мы вместе уже</h2>
+
+<h1>${days} дней ❤️</h1>
+
+<p>
+
+Любимая моя девушка,  
+спасибо что ты появилась в моей жизни.
+
+<br><br>
+
+С тобой каждый мой день становится лучше.  
+Я очень рад что мы познакомились.
+
+</p>
+
+<h2>Я тебя люблю ❤️</h2>
+
+`
+
+}
+
+setInterval(function(){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+},500)
+
+</script>
+
+</body>
+</html>
